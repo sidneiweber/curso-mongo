@@ -1,0 +1,35 @@
+# MongoDB + exporter + Prometheus + Grafana. Somente para estudo: sem senha.
+name: curso-monitor
+
+services:
+  mongo:
+    image: mongo:8
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    healthcheck:
+      test: >
+        mongosh --quiet --eval
+        'try { rs.status().ok } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "mongo:27017"}]}).ok }'
+      interval: 5s
+      retries: 10
+
+  exporter:
+    image: percona/mongodb_exporter:0.47
+    command:
+      - "--mongodb.uri=mongodb://mongo:27017/?directConnection=true"
+      - "--collect-all"
+      - "--compatible-mode"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports: ["127.0.0.1:9091:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["127.0.0.1:3001:3000"]
+    volumes:
+      - ./grafana/datasource.yaml:/etc/grafana/provisioning/datasources/datasource.yaml:ro

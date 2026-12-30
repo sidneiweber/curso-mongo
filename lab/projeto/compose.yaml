@@ -1,0 +1,45 @@
+# Projeto final: replica set com autenticação + API.
+# Uso: veja a página "Projeto final" do curso. Requer um arquivo .env (copie de .env.exemplo).
+name: curso-projeto
+
+x-mongo: &mongo
+  image: mongo:8
+  command: ["--replSet", "rs0", "--bind_ip_all", "--keyFile", "/chave/mongo.key"]
+  depends_on:
+    chave:
+      condition: service_completed_successfully
+
+services:
+  chave:
+    image: mongo:8
+    entrypoint: ["bash", "-c"]
+    command:
+      - test -f /chave/mongo.key || openssl rand -base64 756 > /chave/mongo.key; chown 999:999 /chave/mongo.key; chmod 400 /chave/mongo.key
+    volumes: ["chave:/chave"]
+
+  mongo1:
+    <<: *mongo
+    hostname: mongo1
+    volumes: ["chave:/chave:ro", "d1:/data/db", "./:/projeto:ro"]
+  mongo2:
+    <<: *mongo
+    hostname: mongo2
+    volumes: ["chave:/chave:ro", "d2:/data/db"]
+  mongo3:
+    <<: *mongo
+    hostname: mongo3
+    volumes: ["chave:/chave:ro", "d3:/data/db"]
+
+  api:
+    build: ./api
+    environment:
+      MONGODB_URI: mongodb://app:${APP_SENHA}@mongo1,mongo2,mongo3/loja?replicaSet=rs0&authSource=admin
+    ports: ["127.0.0.1:8080:8080"]
+    restart: on-failure
+    profiles: ["api"]
+
+volumes:
+  chave:
+  d1:
+  d2:
+  d3:

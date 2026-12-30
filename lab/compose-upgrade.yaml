@@ -1,0 +1,28 @@
+# Replica set 8.0 para praticar a atualização para o 9.0.
+# A versão de cada membro vem de uma variável: V1, V2 e V3.
+name: curso-upgrade
+
+x-mongo: &mongo
+  command: ["--replSet", "rs0", "--bind_ip_all"]
+
+services:
+  mongo1:
+    <<: *mongo
+    image: mongo:${V1:-8.0}
+    hostname: mongo1
+    volumes: [d1:/data/db]
+  mongo2:
+    <<: *mongo
+    image: mongo:${V2:-8.0}
+    hostname: mongo2
+    volumes: [d2:/data/db]
+  mongo3:
+    <<: *mongo
+    image: mongo:${V3:-8.0}
+    hostname: mongo3
+    volumes: [d3:/data/db]
+
+volumes:
+  d1:
+  d2:
+  d3:

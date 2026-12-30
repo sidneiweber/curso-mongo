@@ -1,0 +1,10 @@
+# Atlas Local: MongoDB com Atlas Search e Vector Search, para desenvolvimento.
+name: curso-busca
+
+services:
+  atlas:
+    image: mongodb/mongodb-atlas-local:8.0
+    hostname: atlas
+    ports: ["127.0.0.1:27018:27017"]
+    volumes:
+      - ./:/lab:ro

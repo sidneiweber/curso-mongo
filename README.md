@@ -7,9 +7,9 @@ Material do curso de MongoDB — dos fundamentos à administração.
 ## Estrutura
 
 - `content/fundamentos` — introdução, laboratório, CRUD, consultas e arrays
-- `content/desenvolvimento` — modelagem, índices, aggregation, transações, drivers, migração do MySQL
-- `content/administracao` — instalação, segurança, backup, monitoramento, replica set, sharding
-- `lab` — Docker Compose, base de exemplo, configuração do mgodatagen e script de backup
+- `content/desenvolvimento` — modelagem, índices, aggregation, transações, drivers, migração do MySQL, GridFS, Atlas e busca, projeto final
+- `content/administracao` — instalação, segurança, backup, monitoramento, replica set, sharding, atualização, diagnóstico, Kubernetes
+- `lab` — Docker Compose, base de exemplo, configuração do mgodatagen, script de backup, monitoramento, atualização, busca, Kubernetes e projeto final
 
 ## Laboratório
 

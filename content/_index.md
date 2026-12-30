@@ -24,9 +24,9 @@ ao início, rode o script de carga de novo.
 
 | Trilha | Para quem | Conteúdo |
 |---|---|---|
-| [Fundamentos]({{% relref "/fundamentos" %}}) | Quem nunca usou MongoDB | NoSQL e documentos, laboratório, CRUD, consultas, arrays |
-| [Desenvolvimento]({{% relref "/desenvolvimento" %}}) | Quem constrói aplicações | Modelagem, índices, aggregation, transações, drivers, migração do MySQL |
-| [Administração]({{% relref "/administracao" %}}) | Quem mantém o banco no ar | Instalação, autenticação, backup, monitoramento, replica set, sharding |
+| [Fundamentos]({{% relref "/fundamentos" %}}) | Quem nunca usou MongoDB | NoSQL e documentos, laboratório, CRUD, consultas, arrays, exercícios |
+| [Desenvolvimento]({{% relref "/desenvolvimento" %}}) | Quem constrói aplicações | Modelagem, índices, aggregation, transações, drivers, migração do MySQL, GridFS, Atlas e busca, projeto final |
+| [Administração]({{% relref "/administracao" %}}) | Quem mantém o banco no ar | Instalação, segurança e LGPD, backup, monitoramento, replica set, sharding, atualização, diagnóstico, Kubernetes |
 
 **Pré-requisitos:** uso básico do terminal e noções de banco de dados. Se precisar revisar o
 terminal, veja o [Curso Linux](https://cursolinux.sidneiweber.com.br/). Os exemplos usam
