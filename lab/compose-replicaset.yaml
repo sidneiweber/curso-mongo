@@ -1,0 +1,17 @@
+# Replica set de três membros, usado no capítulo de alta disponibilidade.
+name: curso-rs
+
+x-mongo: &mongo
+  image: mongo:8
+  command: ["--replSet", "rs0", "--bind_ip_all"]
+
+services:
+  mongo1:
+    <<: *mongo
+    hostname: mongo1
+  mongo2:
+    <<: *mongo
+    hostname: mongo2
+  mongo3:
+    <<: *mongo
+    hostname: mongo3

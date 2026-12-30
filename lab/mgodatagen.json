@@ -1,0 +1,15 @@
+[
+  {
+    "database": "carga",
+    "collection": "vendas",
+    "count": 500000,
+    "content": {
+      "cliente":   { "type": "int", "min": 1, "max": 20000 },
+      "uf":        { "type": "enum", "values": ["PR", "SC", "RS", "SP", "RJ", "MG"] },
+      "status":    { "type": "enum", "values": ["pago", "enviado", "entregue", "cancelado"] },
+      "valor":     { "type": "double", "min": 10, "max": 5000 },
+      "data":      { "type": "date", "startDate": "2024-01-01T00:00:00Z", "endDate": "2026-12-01T00:00:00Z" },
+      "nome":      { "type": "faker", "method": "Name" }
+    }
+  }
+]

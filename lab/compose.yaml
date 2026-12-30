@@ -1,0 +1,22 @@
+# Laboratório principal: um MongoDB 8 como replica set de um único membro
+# (assim transações e change streams funcionam).
+services:
+  mongo:
+    image: mongo:8
+    container_name: curso-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - dados:/data/db
+      - ./:/lab:ro
+    healthcheck:
+      test: >
+        mongosh --quiet --eval
+        'try { rs.status().ok } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "localhost:27017"}]}).ok }'
+      interval: 5s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  dados:
